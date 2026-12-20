@@ -1,0 +1,159 @@
+Import "window.pui"
+Import "config.pui"
+
+//the whole screen is one context, the desktop registered it, the
+//taskbar lives here at the bottom edge
+SetContext(Desktop)
+{
+    Container(
+        ID("desktop.background"),
+        Style(
+            height(fill),
+            width(fill),
+            bg(Background)
+        )
+    ){
+        //                width, height
+        Image(Background, fill,  fill)
+    }
+
+    Container(
+        ID("Taskbar"),
+        Style(
+            layout(row),
+            anchor(bottom),
+            height(TaskbarHeight),
+            width(fill),
+            bg(TaskbarBackground)
+        )
+    ){
+        Button(
+            ID("StartButton"),
+            Style(
+                height(TaskbarButtonHeight),
+                width(80px),
+                bg(rgb(25, 25, 25)),
+            )
+            StyleHover(
+                bg(argb(255, 45, 45, 45))
+            )
+        ){
+            OnHover(
+                Toggle(
+                    // won't work rn, just messing with the syntax
+                    tooltip(
+                        "open Menu",
+                        Style(
+                            width(108px),// 8 * 13 + 2 + 2
+                                         // 8 = font letter width
+                                         // 13 = 13 letters
+                                         // 2 = 2px padding left
+                                         // 2 = 2px padding right
+                            height(18px),// 16 + 1 + 1
+                                         // 16 = font letter height
+                                         // 1 = 1px padding left
+                                         // 1 = 1px padding right
+                            border(argb(255, 90, 90, 90), 1px),
+                            bg(argb(255, 75, 75, 75))
+                        )
+                    ),
+                )
+            ),
+            OnClick(
+                Toggle(
+                    Container(
+                        ID("StartMenu"),
+                        width(300px),
+                        height(200px),
+                        bg(argb(255, 30, 30, 30)),
+                        position(bottom(TaskbarHeight), left(0px)) //so the menu is directly above the taskbar
+                    ){
+                        Label(
+                            "menu",
+                            Style(
+                                align(center)
+                            )
+                        )
+                    }
+                )
+            )
+            Image("/usr/share/applications/terminal.png"),
+            Label(
+                "sMenu",
+                font("fonts/terminus/ter-powerline-v22n.psf"),
+                Style(
+                    align(center)
+                )
+            ),
+            //Execute(DefaultTerminal)
+        }
+
+        Container(
+            Style(
+                width(6px),
+                height(fill),
+                layout(row)
+            )
+        ){
+            Container(
+                ID("Divider0"),
+                Style(
+                    width(2px)
+                    height(80%),
+                    //bg(argb(255, 55, 55, 55)),
+                    //position(bottom(10%), left(90px)) //menu button is 80px so we add 10px padding
+                )
+            ){ //fill
+            }
+            Container(
+                ID("Divider1"),
+                Style(
+                    width(2px)
+                    height(80%),
+                    bg(argb(255, 55, 55, 55)),
+                    //position(bottom(10%), left(90px)) //menu button is 80px so we add 10px padding
+                )
+            ){ //fill
+            }
+            Container(
+                ID("Divider2"),
+                Style(
+                    width(2px)
+                    height(80%),
+                    //bg(argb(255, 55, 55, 55)),
+                    //position(bottom(10%), left(90px)) //menu button is 80px so we add 10px padding
+                )
+            ){ //fill
+            }
+        }
+
+        //should be autoadded in the future when pinning apps to the taskbar
+        // the desktop itself should add/remove various pinned apps
+        Button(
+            ID("Button0"),
+            Style(
+                height(fill),
+                width(50px),
+                bg(rgb(25, 25, 25)),
+            ),
+            StyleHover(
+                bg(argb(255, 45, 45, 45))
+            )
+        ) {
+            Label(
+                ID("Term0"),
+                "Term",
+                font("fonts/terminus/ter-powerline-v18n.psf"),
+                Style(
+                    align(center)
+                )
+            ),
+            //TODO:
+            // if + elif statements
+            Execute("/bin/s5term"), //if this fails it will execute the elf file
+            Execute("/bin/s5term.elf")
+            //and for sulfurOS
+            Execute("/system/bin/x1.elf")
+        }
+    }
+}

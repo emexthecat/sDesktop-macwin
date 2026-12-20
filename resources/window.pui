@@ -1,0 +1,170 @@
+Import "config.pui"
+Import "winicons.pui"
+
+SetContext(Window)
+{
+    //commented that out cuz idk if we really need to customize default window settings
+    //defaults
+    //SetArg(Window.height, "384")
+    //SetArg(Window.width, "1280")
+
+    //SetArg(Window.title, "swindow")
+    SetArg(Window.drag.titleth, 20px) //titleth = dragable title from top, height is 20px
+
+    // total distance from the outer window edge to the client area
+    SetArg(Window.content.area, Array(
+        WindowContentTop, // top (title bar + border)
+        WindowBorder, // right
+        WindowBorder, // bottom
+        WindowBorder  // left
+    ))
+
+    Container(
+        ID("Decor"),
+        Style(
+            layout(row),
+            width(fill),
+            height(WindowTitleHeight), // font is 14px, so it leaves us 4px space for 2px up and 2px down
+            bg(WindowTitleColor),
+            padding(0px, 3px, 0px, 3px)
+        )
+    ) {
+        Container(
+            ID("Bar"),
+            Style(
+                //buttons are 10px, we need 3 buttons so 30px,
+                // space on both sides 2px, so we have 12px + 30px = 42px
+                width(42px),
+                bg(argb(255, 180, 180, 180))
+            )
+        ){
+            Container(
+                ID("Buttons"),
+                Style(
+                    align(right, center),
+                    width(fill),
+                    height(fill),
+                    layout(row)
+                )
+            ){
+                Button(
+                    ID("Close"),
+                    Style(
+                        width(fill),
+                        height(fill),
+                        bg(argb(255, 100, 100, 100)),
+                        //padding(1px, 2px, 1px, 2px)
+                    ),
+                    StyleHover(
+                        bg(argb(255, 145, 145, 145))
+                    )
+                ){
+                    //close window
+                    Label(
+                        ID("Icon"),
+                        "C",
+                        Style(
+                            align(center),
+                            //bg(argb(255, 100, 100, 100)),
+                            fg(argb(255, 240, 240, 240))
+                        )
+                    )
+                }
+
+                Button(
+                    ID("Min"),
+                    Style(
+                        width(fill),
+                        height(fill),
+                        bg(argb(255, 100, 100, 100)),
+                        //padding(1px, 2px, 1px, 2px)
+                    ),
+                    StyleHover(
+                        bg(argb(255, 145, 145, 145))
+                    )
+                ){
+                    //minimize window
+                    Label(
+                        ID("Icon"),
+                        "M",
+                        Style(
+                            align(center),
+                            //bg(argb(255, 100, 100, 100)),
+                            fg(argb(255, 240, 240, 240))
+                        )
+                    )
+                }
+
+                Button(
+                    ID("Fill"),
+                    Style(
+                        width(fill),
+                        height(fill),
+                        bg(argb(255, 100, 100, 100)),
+                        //padding(1px, 2px, 1px, 2px)
+                    ),
+                    StyleHover(
+                        bg(argb(255, 145, 145, 145))
+                    )
+                ){
+                    //fill / maximize window
+                    // (i cant just name both buttons "M"
+                    Label(
+                        ID("Icon"),
+                        "F",
+                        Style(
+                            align(center),
+                            //bg(argb(255, 100, 100, 100)),
+                            fg(argb(255, 240, 240, 240))
+                        )
+                    )
+                }
+            }
+            // idk how to solve bitmap drawing
+        }
+
+        // the Context is Window (SetContext) which stores informations
+        // about the Window like the title or height, width or z-order,
+        // we need the title for window decoration tho so we use Bind()
+        Container(
+            ID("Title"),
+            Style(
+                align(right, center),
+                width(fill),
+                height(fill),
+                padding(0, 2px, 0, 0)
+            )
+        ){
+            Label(
+                ID("Text"), //Title.Text
+                GetArg(Window.title),
+                Style(
+                    align(center, center),
+                    padding(0, 0, 0, 2px),
+                    bg(argb(255, 100, 100, 100)),
+                    fg(argb(255, 240, 240, 240))
+                )
+            )
+        }
+    }
+
+    Container(
+        ID("Border"),
+        Style(
+            width(fill),
+            height(fill),
+            //top right bottom left
+            padding(WindowBorder, WindowBorder, WindowBorder, WindowBorder),
+            bg(WindowTitleColor)
+        )
+    ){
+        Container(
+            ID("Inner"),
+            Style(
+                width(fill),
+                height(fill),
+                bg(WindowContentColor)
+            )
+        )
+    }
+}
